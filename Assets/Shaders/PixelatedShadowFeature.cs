@@ -8,9 +8,9 @@ namespace ScrapSprawl
     public sealed class PixelatedShadowFeature : ScriptableRendererFeature
     {
         [SerializeField] private Shader shader;
-        [SerializeField, Min(1f)] private float screenPixelSize = 4f;
-        [SerializeField, Range(0f, 1f)] private float shadowStrength = 0.8f;
-        [SerializeField, Range(0f, 1f)] private float ditherAmount = 0.9f;
+        [SerializeField, Min(1f)] private float screenPixelSize = 12f;
+        [SerializeField, Range(0f, 1f)] private float shadowStrength = 1f;
+        [SerializeField, Range(0f, 1f)] private float ditherAmount = 0f;
 
         private Material material;
         private PixelatedShadowPass pass;

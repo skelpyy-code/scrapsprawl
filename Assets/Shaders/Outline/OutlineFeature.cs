@@ -38,7 +38,7 @@ namespace ScrapSprawl
             public PixelPass()
             {
                 requiresIntermediateTexture = true;
-                ConfigureInput(ScriptableRenderPassInput.Depth | ScriptableRenderPassInput.Normal);
+                ConfigureInput(ScriptableRenderPassInput.Depth);
             }
 
             public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
@@ -58,8 +58,6 @@ namespace ScrapSprawl
                     builder.UseTexture(source, AccessFlags.Read);
                     if (resources.cameraDepthTexture.IsValid())
                         builder.UseTexture(resources.cameraDepthTexture, AccessFlags.Read);
-                    if (resources.cameraNormalsTexture.IsValid())
-                        builder.UseTexture(resources.cameraNormalsTexture, AccessFlags.Read);
                     builder.SetRenderAttachment(destination, 0, AccessFlags.Write);
                     builder.SetRenderFunc(static (PassData passData, RasterGraphContext context) =>
                     {

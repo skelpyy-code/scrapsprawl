@@ -26,10 +26,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _ColorSteps: 31.3
-    - _ColorThreshold: 0.488
-    - _DepthThreshold: 0.083
+    - _ColorThreshold: 0.347
+    - _DepthThreshold: 0.086
     - _DitherStrength: 0.768
-    - _NormalThreshold: 1
     - _OutlineStrength: 0.973
     - _OutlineWidth: 0.52
     - _PixelHeight: 182
