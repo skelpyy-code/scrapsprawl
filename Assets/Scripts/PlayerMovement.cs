@@ -4,59 +4,53 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("References")]
     [SerializeField] private Transform viewTransform;
     [SerializeField] private LayerMask wallRunMask = ~0;
 
-    [Header("Movement")]
-    [SerializeField, Min(0f)] private float walkSpeed = 8f;
-    [SerializeField, Min(0f)] private float sprintSpeed = 12f;
-    [SerializeField, Min(0f)] private float groundAcceleration = 55f;
-    [SerializeField, Min(0f)] private float groundFriction = 8f;
-    [SerializeField, Min(0f)] private float airAcceleration = 18f;
-    [SerializeField, Min(0f)] private float airWishSpeed = 8f;
-    [SerializeField, Min(0f)] private float gravity = 30f;
-    [SerializeField, Min(0f)] private float jumpHeight = 1.8f;
-    [SerializeField, Min(0f)] private float jumpBufferTime = 0.14f;
-    [SerializeField, Min(0f)] private float coyoteTime = 0.12f;
+    [SerializeField, Min(0)] private float walkSpeed = 8;
+    [SerializeField, Min(0)] private float sprintSpeed = 12;
+    [SerializeField, Min(0)] private float groundAcceleration = 55;
+    [SerializeField, Min(0)] private float groundFriction = 8;
+    [SerializeField, Min(0)] private float airAcceleration = 18;
+    [SerializeField, Min(0)] private float airWishSpeed = 8;
+    [SerializeField, Min(0)] private float gravity = 30;
+    [SerializeField, Min(0)] private float jumpHeight = 1.8f;
+    [SerializeField, Min(0)] private float jumpBufferTime = 0.14f;
+    [SerializeField, Min(0)] private float coyoteTime = 0.12f;
 
-    [Header("Slide")]
-    [SerializeField, Min(0f)] private float slideStartSpeed = 6.5f;
-    [SerializeField, Min(0f)] private float slideMaxSpeed = 9f;
-    [SerializeField, Min(0f)] private float slideDuration = 1.1f;
-    [SerializeField, Min(0f)] private float slideFriction = 4f;
-    [SerializeField, Min(0f)] private float slideAcceleration = 5f;
+    [SerializeField, Min(0)] private float slideStartSpeed = 6.5f;
+    [SerializeField, Min(0)] private float slideMaxSpeed = 9;
+    [SerializeField, Min(0)] private float slideDuration = 1.1f;
+    [SerializeField, Min(0)] private float slideFriction = 4;
+    [SerializeField, Min(0)] private float slideAcceleration = 5;
     [SerializeField, Min(0.1f)] private float crouchHeight = 1.5f;
     [SerializeField, Min(0.1f)] private float slideHeight = 1.15f;
-    [SerializeField, Min(0f)] private float crouchTransitionSpeed = 5f;
+    [SerializeField, Min(0)] private float crouchTransitionSpeed = 5;
 
-    [Header("Wall Run")]
     [SerializeField] private bool allowWallRun = true;
-    [SerializeField, Min(0f)] private float wallCheckDistance = 0.65f;
-    [SerializeField, Min(0f)] private float wallRunSpeed = 11f;
-    [SerializeField, Min(0f)] private float wallRunAcceleration = 30f;
-    [SerializeField, Min(0f)] private float wallRunGravity = 0.22f;
-    [SerializeField, Min(0f)] private float wallRunMaxFallSpeed = 2.5f;
-    [SerializeField, Min(0f)] private float wallJumpPush = 7f;
+    [SerializeField, Min(0)] private float wallCheckDistance = 0.65f;
+    [SerializeField, Min(0)] private float wallRunSpeed = 11;
+    [SerializeField, Min(0)] private float wallRunAcceleration = 30;
+    [SerializeField, Min(0)] private float wallRunGravity = 0.22f;
+    [SerializeField, Min(0)] private float wallRunMaxFallSpeed = 2.5f;
+    [SerializeField, Min(0)] private float wallJumpPush = 7;
 
-    [Header("Look")]
-    [SerializeField, Min(0f)] private float mouseSensitivity = 0.08f;
-    [SerializeField, Min(0f)] private float gamepadLookSpeed = 180f;
-    [SerializeField, Range(1f, 89f)] private float maxLookAngle = 85f;
+    [SerializeField, Min(0)] private float mouseSensitivity = 0.08f;
+    [SerializeField, Min(0)] private float gamepadLookSpeed = 180;
+    [SerializeField, Range(1, 89)] private float maxLookAngle = 85;
     [SerializeField] private bool lockCursorOnEnable = true;
 
-    [Header("Camera Motion")]
-    [SerializeField, Min(0f)] private float sprintFovBoost = 10f;
-    [SerializeField, Min(0f)] private float fovResponse = 5f;
-    [SerializeField, Min(0f)] private float headBobHeight = 0.045f;
-    [SerializeField, Min(0f)] private float headBobSide = 0.025f;
-    [SerializeField, Min(0f)] private float headBobFrequency = 8f;
-    [SerializeField, Min(0f)] private float maximumLeanAngle = 4f;
-    [SerializeField, Min(0f)] private float slideLeanAngle = 3f;
-    [SerializeField, Min(0f)] private float turnLeanAngle = 2.5f;
-    [SerializeField, Min(1f)] private float turnLeanLookSpeed = 220f;
-    [SerializeField, Min(0f)] private float landingDipAmount = 0.12f;
-    [SerializeField, Min(0f)] private float landingRecoverySpeed = 1.8f;
+    [SerializeField, Min(0)] private float sprintFovBoost = 10;
+    [SerializeField, Min(0)] private float fovResponse = 5;
+    [SerializeField, Min(0)] private float headBobHeight = 0.045f;
+    [SerializeField, Min(0)] private float headBobSide = 0.025f;
+    [SerializeField, Min(0)] private float headBobFrequency = 8;
+    [SerializeField, Min(0)] private float maximumLeanAngle = 4;
+    [SerializeField, Min(0)] private float slideLeanAngle = 3;
+    [SerializeField, Min(0)] private float turnLeanAngle = 2.5f;
+    [SerializeField, Min(1)] private float turnLeanLookSpeed = 220;
+    [SerializeField, Min(0)] private float landingDipAmount = 0.12f;
+    [SerializeField, Min(0)] private float landingRecoverySpeed = 1.8f;
 
     private CharacterController controller;
     private Camera viewCamera;
@@ -85,7 +79,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        standingHeight = Mathf.Max(controller.height, controller.radius * 2f);
+        standingHeight = Mathf.Max(controller.height, controller.radius * 2);
         standingCenter = controller.center;
 
         if (viewTransform == null && Camera.main != null)
@@ -96,9 +90,9 @@ public class PlayerMovement : MonoBehaviour
         if (viewTransform != null)
         {
             pitch = viewTransform.localEulerAngles.x;
-            if (pitch > 180f)
+            if (pitch > 180)
             {
-                pitch -= 360f;
+                pitch -= 360;
             }
 
             viewCamera = viewTransform.GetComponent<Camera>();
@@ -135,7 +129,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float deltaTime = Time.deltaTime;
-        if (deltaTime <= 0f)
+        if (deltaTime <= 0)
         {
             return;
         }
@@ -151,10 +145,10 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            coyoteTimer = Mathf.Max(0f, coyoteTimer - deltaTime);
+            coyoteTimer = Mathf.Max(0, coyoteTimer - deltaTime);
         }
 
-        jumpBufferTimer = jumpPressed ? jumpBufferTime : Mathf.Max(0f, jumpBufferTimer - deltaTime);
+        jumpBufferTimer = jumpPressed ? jumpBufferTime : Mathf.Max(0, jumpBufferTimer - deltaTime);
 
         if (crouchPressed && grounded && horizontalVelocity.magnitude >= slideStartSpeed)
         {
@@ -164,7 +158,7 @@ public class PlayerMovement : MonoBehaviour
 
         UpdateWallRun(moveInput, sprintHeld, grounded);
 
-        if (jumpBufferTimer > 0f && (grounded || coyoteTimer > 0f || isWallRunning))
+        if (jumpBufferTimer > 0 && (grounded || coyoteTimer > 0 || isWallRunning))
         {
             PerformJump();
         }
@@ -175,23 +169,23 @@ public class PlayerMovement : MonoBehaviour
         float downwardSpeedBeforeMove = verticalVelocity;
 
         CollisionFlags collisionFlags = controller.Move((horizontalVelocity + Vector3.up * verticalVelocity) * deltaTime);
-        if ((collisionFlags & CollisionFlags.Above) != 0 && verticalVelocity > 0f)
+        if ((collisionFlags & CollisionFlags.Above) != 0 && verticalVelocity > 0)
         {
-            verticalVelocity = 0f;
+            verticalVelocity = 0;
         }
 
         bool groundedAfterMove = controller.isGrounded;
         if (groundedAfterMove)
         {
-            if (!grounded && downwardSpeedBeforeMove < -2f)
+            if (!grounded && downwardSpeedBeforeMove < -2)
             {
-                landingDip = Mathf.Clamp01((-downwardSpeedBeforeMove - 2f) / 18f) * landingDipAmount;
+                landingDip = Mathf.Clamp01((-downwardSpeedBeforeMove - 2) / 18) * landingDipAmount;
             }
 
             coyoteTimer = coyoteTime;
-            if (verticalVelocity < 0f)
+            if (verticalVelocity < 0)
             {
-                verticalVelocity = -2f;
+                verticalVelocity = -2;
             }
         }
 
@@ -212,10 +206,10 @@ public class PlayerMovement : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
         {
-            move.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f)
-                - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f);
-            move.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f)
-                - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f);
+            move.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0)
+                - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
+            move.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0)
+                - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
             jumpPressed = keyboard.spaceKey.wasPressedThisFrame;
             jumpHeld = keyboard.spaceKey.isPressed;
             crouchHeld = keyboard.cKey.isPressed || keyboard.leftCtrlKey.isPressed;
@@ -250,7 +244,7 @@ public class PlayerMovement : MonoBehaviour
             look += gamepad.rightStick.ReadValue() * gamepadLookSpeed * Time.deltaTime;
         }
 
-        move = Vector2.ClampMagnitude(move, 1f);
+        move = Vector2.ClampMagnitude(move, 1);
 
         if (Mouse.current != null && lockCursorOnEnable && Cursor.lockState != CursorLockMode.Locked
             && Mouse.current.leftButton.wasPressedThisFrame)
@@ -270,11 +264,11 @@ public class PlayerMovement : MonoBehaviour
         pitch = Mathf.Clamp(pitch - lookInput.y, -maxLookAngle, maxLookAngle);
         if (viewTransform.IsChildOf(transform))
         {
-            viewTransform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+            viewTransform.localRotation = Quaternion.Euler(pitch, 0, 0);
         }
         else
         {
-            viewTransform.rotation = Quaternion.Euler(pitch, transform.eulerAngles.y, 0f);
+            viewTransform.rotation = Quaternion.Euler(pitch, transform.eulerAngles.y, 0);
         }
     }
 
@@ -290,7 +284,7 @@ public class PlayerMovement : MonoBehaviour
         if (viewCamera != null)
         {
             float targetFov = baseCameraFov + sprintFovBoost * speedRatio;
-            float blend = 1f - Mathf.Exp(-fovResponse * deltaTime);
+            float blend = 1 - Mathf.Exp(-fovResponse * deltaTime);
             viewCamera.fieldOfView = Mathf.Lerp(viewCamera.fieldOfView, targetFov, blend);
         }
 
@@ -300,7 +294,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float movementStrength = Mathf.Clamp01(speed / Mathf.Max(walkSpeed, 0.1f));
-        float bobScale = grounded ? movementStrength * (isSliding ? 0.35f : 1f) : 0f;
+        float bobScale = grounded ? movementStrength * (isSliding ? 0.35f : 1) : 0;
         if (bobScale > 0.01f)
         {
             bobPhase += deltaTime * headBobFrequency * (0.65f + speedRatio);
@@ -310,12 +304,12 @@ public class PlayerMovement : MonoBehaviour
         float bobY = Mathf.Abs(Mathf.Sin(bobPhase)) * headBobHeight * bobScale - landingDip;
         float slideLean = isSliding
             ? -Vector3.Dot(horizontalVelocity.normalized, transform.right) * slideLeanAngle
-            : 0f;
-        float turnRate = deltaTime > 0f ? horizontalLookInput / deltaTime : 0f;
-        float turnLean = -Mathf.Clamp(turnRate / turnLeanLookSpeed, -1f, 1f) * turnLeanAngle;
+            : 0;
+        float turnRate = deltaTime > 0 ? horizontalLookInput / deltaTime : 0;
+        float turnLean = -Mathf.Clamp(turnRate / turnLeanLookSpeed, -1, 1) * turnLeanAngle;
         float targetLean = -moveInput.x * maximumLeanAngle * movementStrength + slideLean + turnLean;
-        float leanBlend = 1f - Mathf.Exp(-8f * deltaTime);
-        float currentLean = Mathf.DeltaAngle(0f, viewTransform.localEulerAngles.z);
+        float leanBlend = 1 - Mathf.Exp(-8 * deltaTime);
+        float currentLean = Mathf.DeltaAngle(0, viewTransform.localEulerAngles.z);
         float lean = Mathf.LerpAngle(currentLean, targetLean, leanBlend);
 
         Vector3 cameraPosition = standingViewLocalPosition;
@@ -323,8 +317,8 @@ public class PlayerMovement : MonoBehaviour
         cameraPosition.x += bobX;
         cameraPosition.y += bobY;
         viewTransform.localPosition = cameraPosition;
-        viewTransform.localRotation = Quaternion.Euler(pitch, 0f, lean);
-        landingDip = Mathf.MoveTowards(landingDip, 0f, landingRecoverySpeed * deltaTime);
+        viewTransform.localRotation = Quaternion.Euler(pitch, 0, lean);
+        landingDip = Mathf.MoveTowards(landingDip, 0, landingRecoverySpeed * deltaTime);
     }
 
     private void UpdateHorizontalVelocity(Vector2 moveInput, bool sprintHeld, bool grounded, float deltaTime)
@@ -340,7 +334,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
         Vector3 wishDirection = forward * moveInput.y + right * moveInput.x;
         float inputMagnitude = Mathf.Clamp01(wishDirection.magnitude);
-        if (inputMagnitude > 0f)
+        if (inputMagnitude > 0)
         {
             wishDirection.Normalize();
         }
@@ -348,7 +342,7 @@ public class PlayerMovement : MonoBehaviour
         if (isWallRunning)
         {
             Vector3 runDirection = Vector3.ProjectOnPlane(transform.forward, wallNormal).normalized;
-            if (Vector3.Dot(runDirection, transform.forward) < 0f)
+            if (Vector3.Dot(runDirection, transform.forward) < 0)
             {
                 runDirection = -runDirection;
             }
@@ -360,7 +354,7 @@ public class PlayerMovement : MonoBehaviour
         if (isSliding)
         {
             slideTimer -= deltaTime;
-            if (wishDirection.sqrMagnitude > 0f)
+            if (wishDirection.sqrMagnitude > 0)
             {
                 Accelerate(wishDirection, slideMaxSpeed * inputMagnitude,
                     slideAcceleration, deltaTime);
@@ -372,7 +366,7 @@ public class PlayerMovement : MonoBehaviour
                 horizontalVelocity = horizontalVelocity.normalized * slideMaxSpeed;
             }
 
-            if (slideTimer <= 0f || horizontalVelocity.magnitude < slideStartSpeed * 0.55f || !grounded)
+            if (slideTimer <= 0 || horizontalVelocity.magnitude < slideStartSpeed * 0.55f || !grounded)
             {
                 isSliding = false;
             }
@@ -383,7 +377,7 @@ public class PlayerMovement : MonoBehaviour
         if (grounded)
         {
             ApplyFriction(groundFriction, deltaTime);
-            if (inputMagnitude > 0f)
+            if (inputMagnitude > 0)
             {
                 float speed = crouchHeldForMovement ? walkSpeed * 0.55f : (sprintHeld ? sprintSpeed : walkSpeed);
                 Accelerate(wishDirection, speed * inputMagnitude, groundAcceleration, deltaTime);
@@ -392,7 +386,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (inputMagnitude > 0f)
+        if (inputMagnitude > 0)
         {
             Accelerate(wishDirection, airWishSpeed * inputMagnitude, airAcceleration, deltaTime);
         }
@@ -404,10 +398,10 @@ public class PlayerMovement : MonoBehaviour
     {
         crouchHeldForMovement = crouch && !isSliding;
         float requestedHeight = isSliding ? slideHeight : crouch ? crouchHeight : standingHeight;
-        float targetHeight = Mathf.Clamp(requestedHeight, controller.radius * 2f, standingHeight);
+        float targetHeight = Mathf.Clamp(requestedHeight, controller.radius * 2, standingHeight);
         if (targetHeight > controller.height && !CanStandUp())
         {
-            targetHeight = Mathf.Max(controller.radius * 2f, Mathf.Min(crouchHeight, standingHeight));
+            targetHeight = Mathf.Max(controller.radius * 2, Mathf.Min(crouchHeight, standingHeight));
             crouchHeldForMovement = true;
         }
 
@@ -454,16 +448,16 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        if (grounded && verticalVelocity < 0f)
+        if (grounded && verticalVelocity < 0)
         {
-            verticalVelocity = -2f;
+            verticalVelocity = -2;
         }
         else
         {
             verticalVelocity -= gravity * deltaTime;
         }
 
-        if (!jumpHeld && verticalVelocity > 0f)
+        if (!jumpHeld && verticalVelocity > 0)
         {
             verticalVelocity -= gravity * 1.5f * deltaTime;
         }
@@ -476,9 +470,9 @@ public class PlayerMovement : MonoBehaviour
             horizontalVelocity += wallNormal * wallJumpPush;
         }
 
-        verticalVelocity = Mathf.Sqrt(2f * gravity * jumpHeight);
-        jumpBufferTimer = 0f;
-        coyoteTimer = 0f;
+        verticalVelocity = Mathf.Sqrt(2 * gravity * jumpHeight);
+        jumpBufferTimer = 0;
+        coyoteTimer = 0;
         isSliding = false;
         isWallRunning = false;
     }
@@ -520,14 +514,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void Accelerate(Vector3 wishDirection, float wishSpeed, float acceleration, float deltaTime)
     {
-        if (wishSpeed <= 0f || wishDirection.sqrMagnitude < 0.001f)
+        if (wishSpeed <= 0 || wishDirection.sqrMagnitude < 0.001f)
         {
             return;
         }
 
         float speedInDirection = Vector3.Dot(horizontalVelocity, wishDirection);
         float speedToAdd = wishSpeed - speedInDirection;
-        if (speedToAdd <= 0f)
+        if (speedToAdd <= 0)
         {
             return;
         }
@@ -545,8 +539,8 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        float drop = Mathf.Max(speed, 2f) * friction * deltaTime;
-        horizontalVelocity *= Mathf.Max(0f, speed - drop) / speed;
+        float drop = Mathf.Max(speed, 2) * friction * deltaTime;
+        horizontalVelocity *= Mathf.Max(0, speed - drop) / speed;
     }
 
     private void SetCursorLocked(bool locked)
@@ -557,18 +551,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnValidate()
     {
-        walkSpeed = Mathf.Max(0f, walkSpeed);
+        walkSpeed = Mathf.Max(0, walkSpeed);
         sprintSpeed = Mathf.Max(walkSpeed, sprintSpeed);
-        slideStartSpeed = Mathf.Max(0f, slideStartSpeed);
+        slideStartSpeed = Mathf.Max(0, slideStartSpeed);
         slideMaxSpeed = Mathf.Max(slideStartSpeed, slideMaxSpeed);
         crouchHeight = Mathf.Max(0.1f, crouchHeight);
         slideHeight = Mathf.Max(0.1f, slideHeight);
-        jumpHeight = Mathf.Max(0f, jumpHeight);
-        gravity = Mathf.Max(0f, gravity);
-        maximumLeanAngle = Mathf.Min(maximumLeanAngle, 15f);
-        slideLeanAngle = Mathf.Min(slideLeanAngle, 15f);
-        turnLeanAngle = Mathf.Min(turnLeanAngle, 15f);
-        turnLeanLookSpeed = Mathf.Max(1f, turnLeanLookSpeed);
+        jumpHeight = Mathf.Max(0, jumpHeight);
+        gravity = Mathf.Max(0, gravity);
+        maximumLeanAngle = Mathf.Min(maximumLeanAngle, 15);
+        slideLeanAngle = Mathf.Min(slideLeanAngle, 15);
+        turnLeanAngle = Mathf.Min(turnLeanAngle, 15);
+        turnLeanLookSpeed = Mathf.Max(1, turnLeanLookSpeed);
         landingDipAmount = Mathf.Min(landingDipAmount, 0.5f);
     }
 }
