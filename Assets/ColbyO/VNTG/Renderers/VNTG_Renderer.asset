@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrapSprawl.PixelatedShadowFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: 5fa35bb491ee4f218c13d7ab762f4778, type: 3}
-  screenPixelSize: 3.13
+  screenPixelSize: 10.3
   shadowStrength: 1
-  ditherAmount: 1
+  ditherAmount: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,8 +90,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed148303272cb044dbbc84487b9244e2, type: 3}
-  m_Name: RetroPixelFeature
-  m_EditorClassIdentifier: Assembly-CSharp::ClunkyMovement.RetroPixelFeature
+  m_Name: OutlineFeature
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapSprawl.OutlineFeature
   m_Active: 1
   material: {fileID: 2100000, guid: 4bb8844dedc5d134d9932c0126c91612, type: 2}
 --- !u!114 &3796745270770259003

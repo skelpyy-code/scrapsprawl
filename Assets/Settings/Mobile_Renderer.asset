@@ -65,6 +65,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrapSprawl.PixelatedShadowFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: 5fa35bb491ee4f218c13d7ab762f4778, type: 3}
-  screenPixelSize: 4
-  shadowStrength: 0.8
-  ditherAmount: 0.9
+  screenPixelSize: 12
+  shadowStrength: 1
+  ditherAmount: 0
