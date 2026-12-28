@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: Main Camera Profile
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
+  components: []
+--- !u!114 &1805807107564722677
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dbed17f5f145d64589ad7ae3c637fc3, type: 3}
+  m_Name: PSXEffectSettings
+  m_EditorClassIdentifier: ColbyO.VNTG::ColbyO.VNTG.PSX.PSXEffectSettings
+  active: 1
+  <displayName>k__BackingField: 
+  Enabled:
+    <fieldHash>k__BackingField: -105492144
+    m_OverrideState: 1
+    m_Value: 0
+  ShowInSceneView:
+    <fieldHash>k__BackingField: 133858248
+    m_OverrideState: 1
+    m_Value: 0
+  AmbientColor:
+    <fieldHash>k__BackingField: 373208640
+    m_OverrideState: 1
+    m_Value:
+      r: 0
+      g: 0
+      b: 0
+      a: 1
+  EnablePixelation:
+    <fieldHash>k__BackingField: 612559032
+    m_OverrideState: 1
+    m_Value: 1
+  EnableLetterbox:
+    <fieldHash>k__BackingField: 1569960600
+    m_OverrideState: 1
+    m_Value: 0
+  PixelResolution:
+    <fieldHash>k__BackingField: 1809310992
+    m_OverrideState: 1
+    m_Value: {x: 256, y: 256}
+  EnableColorPrecision:
+    <fieldHash>k__BackingField: 2048661384
+    m_OverrideState: 1
+    m_Value: 1
+  ColorPrecision:
+    <fieldHash>k__BackingField: -2006955520
+    m_OverrideState: 1
+    m_Value: 32
+  EnableDither:
+    <fieldHash>k__BackingField: 1017673424
+    m_OverrideState: 1
+    m_Value: 1
+  DitherMode:
+    <fieldHash>k__BackingField: 1496374208
+    m_OverrideState: 1
+    m_Value: 2
+  DitherPattern:
+    <fieldHash>k__BackingField: 1975074992
+    m_OverrideState: 1
+    m_Value: 1
+  DitherDisplayMode:
+    <fieldHash>k__BackingField: -1841191520
+    m_OverrideState: 1
+    m_Value: 0
+  DitherReferenceRes:
+    <fieldHash>k__BackingField: -152399016
+    m_OverrideState: 1
+    m_Value: {x: 1920, y: 1080}
+  DitherScale:
+    <fieldHash>k__BackingField: 86951376
+    m_OverrideState: 1
+    m_Value: 0.2
+  DitherThreshold:
+    <fieldHash>k__BackingField: 805002552
+    m_OverrideState: 1
+    m_Value: 0.1
+  EnableColorPalette:
+    <fieldHash>k__BackingField: 1044352944
+    m_OverrideState: 1
+    m_Value: 0
+  PreserveLighting:
+    <fieldHash>k__BackingField: 1762404120
+    m_OverrideState: 1
+    m_Value: 0
+  NormalizeLuminanceBeforeSampling:
+    <fieldHash>k__BackingField: -1575161608
+    m_OverrideState: 1
+    m_Value: 0
+  PaletteAsset:
+    <fieldHash>k__BackingField: -1335811216
+    m_OverrideState: 1
+    m_Value: {fileID: 0}
+  EnableFog:
+    <fieldHash>k__BackingField: 1536393488
+    m_OverrideState: 1
+    m_Value: 1
+  IgnoreSkybox:
+    <fieldHash>k__BackingField: 1827572344
+    m_OverrideState: 1
+    m_Value: 0
+  FogColor:
+    <fieldHash>k__BackingField: 2066922736
+    m_OverrideState: 1
+    m_Value:
+      r: 0
+      g: 0
+      b: 0
+      a: 1
+  FogDensity:
+    <fieldHash>k__BackingField: -1988694168
+    m_OverrideState: 1
+    m_Value: 1
+  FogNoiseStrength:
+    <fieldHash>k__BackingField: -1749343776
+    m_OverrideState: 1
+    m_Value: 0.1
+  FogEdgeSmoothness:
+    <fieldHash>k__BackingField: -313241424
+    m_OverrideState: 1
+    m_Value: 0.5
+  FogNoiseScale:
+    <fieldHash>k__BackingField: 657499904
+    m_OverrideState: 1
+    m_Value: 0.5
+  FogNoiseStart:
+    <fieldHash>k__BackingField: 1136200688
+    m_OverrideState: 1
+    m_Value: 0.7
