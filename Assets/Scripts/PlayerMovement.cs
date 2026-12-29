@@ -1,8 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Mirror;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
     [SerializeField] private Transform viewTransform;
     [SerializeField] private LayerMask wallRunMask = ~0;
@@ -51,6 +53,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Min(1)] private float turnLeanLookSpeed = 220;
     [SerializeField, Min(0)] private float landingDipAmount = 0.12f;
     [SerializeField, Min(0)] private float landingRecoverySpeed = 1.8f;
+
+    [Header("Networking")]
+    [SerializeField] private bool networkingEnabled = false;
+    [SerializeField] private string gameSceneName;
+    [SerializeField] private GameObject playerModel;
 
     private CharacterController controller;
     private Camera viewCamera;
@@ -108,9 +115,18 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        if (networkingEnabled)
+        {
+            playerModel.SetActive(false);
+            viewCamera.enabled = false;
+        }
+    }
+
     private void OnEnable()
     {
-        if (lockCursorOnEnable)
+        if (!networkingEnabled && lockCursorOnEnable)
         {
             SetCursorLocked(true);
         }
@@ -121,7 +137,49 @@ public class PlayerMovement : MonoBehaviour
         SetCursorLocked(false);
     }
 
+    // Networking stuff
     private void Update()
+    {
+        if (networkingEnabled)
+        {
+            if (SceneManager.GetActiveScene().name == gameSceneName)
+            {
+                if (playerModel.activeSelf == false)
+                {
+                    SetPlayerPositionToSpawn();
+                    playerModel.SetActive(true);
+
+                    if (isOwned)
+                    {
+                        viewCamera.enabled = true;
+
+                        if (lockCursorOnEnable)
+                            SetCursorLocked(true);
+                    }
+                }
+
+                if (isOwned)
+                {
+                    Movement();
+                }
+            }
+            else
+            {
+                SetCursorLocked(false);
+            }
+
+            return;
+        }
+
+        Movement();
+    }
+
+    private void SetPlayerPositionToSpawn()
+    {
+        transform.position = new Vector3(Random.Range(-3, 3), 0.8f, Random.Range(-3, 3));
+    }
+
+    private void Movement()
     {
         if (controller == null || !controller.enabled)
         {
@@ -246,7 +304,9 @@ public class PlayerMovement : MonoBehaviour
 
         move = Vector2.ClampMagnitude(move, 1);
 
-        if (Mouse.current != null && lockCursorOnEnable && Cursor.lockState != CursorLockMode.Locked
+        if (Mouse.current != null && lockCursorOnEnable
+            && (!networkingEnabled || (isOwned && SceneManager.GetActiveScene().name == gameSceneName))
+            && Cursor.lockState != CursorLockMode.Locked
             && Mouse.current.leftButton.wasPressedThisFrame)
         {
             SetCursorLocked(true);

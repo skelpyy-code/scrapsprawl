@@ -22,6 +22,10 @@ public class PlayerObjectController : NetworkBehaviour
         }
     }
 
+    private void Start()
+    {
+        DontDestroyOnLoad(this.gameObject);
+    }
 
     public override void OnStartAuthority()
     {
@@ -60,5 +64,21 @@ public class PlayerObjectController : NetworkBehaviour
         {
             LobbyController.Instance.UpdatePlayerList();
         }
+    }
+
+    // Start Game
+    public void CanStartGame(string SceneName)
+    {
+        if (isOwned)
+        {
+            Debug.Log("Is owned");
+            CmdCanStartGame(SceneName);
+        }
+    }
+
+    [Command]
+    public void CmdCanStartGame(string SceneName)
+    {
+        Manager.StartGame(SceneName);
     }
 }
