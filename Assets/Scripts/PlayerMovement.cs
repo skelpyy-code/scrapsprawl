@@ -120,7 +120,7 @@ public class PlayerMovement : NetworkBehaviour
         if (networkingEnabled)
         {
             playerModel.SetActive(false);
-            viewCamera.enabled = false;
+            viewCamera.gameObject.SetActive(false);
         }
     }
 
@@ -151,7 +151,7 @@ public class PlayerMovement : NetworkBehaviour
 
                     if (isOwned)
                     {
-                        viewCamera.enabled = true;
+                        viewCamera.gameObject.SetActive(true);
 
                         if (lockCursorOnEnable)
                             SetCursorLocked(true);
@@ -163,9 +163,10 @@ public class PlayerMovement : NetworkBehaviour
                     Movement();
                 }
             }
-            else
+            else if (SceneManager.GetActiveScene().name == "Lobby")
             {
                 SetCursorLocked(false);
+                viewCamera.gameObject.SetActive(false);
             }
 
             return;
@@ -176,7 +177,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private void SetPlayerPositionToSpawn()
     {
-        transform.position = new Vector3(Random.Range(-3, 3), 0.8f, Random.Range(-3, 3));
+        transform.position = new Vector3(Random.Range(-3, 3), 2f, Random.Range(-3, 3));
     }
 
     private void Movement()

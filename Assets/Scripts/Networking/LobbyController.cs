@@ -6,7 +6,6 @@ using System.Linq;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
-using NUnit.Framework.Internal.Commands;
 
 
 public class LobbyController : MonoBehaviour
@@ -50,7 +49,7 @@ public class LobbyController : MonoBehaviour
     
     public void UpdateLobbyName()
     {
-        CurrentLobbyID = Manager.GetComponent<SteamLobby>().CurrentLobbyID;
+        CurrentLobbyID = Manager.CurrentLobbyID;
         LobbyNameText.text = SteamMatchmaking.GetLobbyData(new CSteamID(CurrentLobbyID), "name");
     }
 
@@ -156,5 +155,18 @@ public class LobbyController : MonoBehaviour
     public void StartGame(string SceneName)
     {
         LocalPlayerController.CanStartGame(SceneName);
+    }
+
+    public void LeaveLobby()
+    {
+        Manager.LeaveLobby();
+    }
+
+    public void KickPlayer(ulong steamId)
+    {
+        if (!NetworkServer.active)
+            return;
+
+        Manager.KickPlayer(steamId);
     }
 }

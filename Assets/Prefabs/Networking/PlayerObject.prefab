@@ -44,7 +44,6 @@ GameObject:
   - component: {fileID: 4264057063735066240}
   - component: {fileID: 3553821349606730839}
   - component: {fileID: 4505755506984547241}
-  - component: {fileID: 236055626598696674}
   - component: {fileID: 8475472906504488471}
   - component: {fileID: 8008812623374595686}
   m_Layer: 0
@@ -141,29 +140,6 @@ MonoBehaviour:
   PlayerIdNumber: 0
   PlayerSteamID: 0
   PlayerName: 
---- !u!136 &236055626598696674
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1435937563063978601}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!143 &8475472906504488471
 CharacterController:
   m_ObjectHideFlags: 0
@@ -188,7 +164,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8008812623374595686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -269,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4535856902702045492
 Transform:
   m_ObjectHideFlags: 0

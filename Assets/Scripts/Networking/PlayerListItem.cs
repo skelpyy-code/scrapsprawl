@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Steamworks;
 using TMPro;
+using Mirror;
 
 public class PlayerListItem : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class PlayerListItem : MonoBehaviour
 
     public TextMeshProUGUI PlayerNameText;
     public RawImage PlayerIcon;
+    public GameObject kickButton;
 
     protected Callback<AvatarImageLoaded_t> ImageLoaded;
 
@@ -27,7 +29,10 @@ public class PlayerListItem : MonoBehaviour
         }
     }
 
-
+    public void TryKickThisPlayer()
+    {
+        LobbyController.Instance.KickPlayer(PlayerSteamID);
+    }
 
     void GetPlayerIcon()
     {
@@ -39,8 +44,18 @@ public class PlayerListItem : MonoBehaviour
 
     public void SetPlayerValues()
     {
-        PlayerNameText.text = PlayerName;
+        if (PlayerName != null)
+            PlayerNameText.text = PlayerName.Length > 16 ? PlayerName.Substring(0, 16) + "..." : PlayerName;
+        else
+        {
+            PlayerNameText.color = Color.red;
+            PlayerNameText.text = "Uh oh...";
+        }
 
+        bool isHost = NetworkServer.activeHost;
+        bool isLocalPlayer = PlayerSteamID == SteamUser.GetSteamID().m_SteamID;
+
+        kickButton.SetActive(isHost && !isLocalPlayer);
     }
 
     private void OnImageLoaded(AvatarImageLoaded_t callback)
