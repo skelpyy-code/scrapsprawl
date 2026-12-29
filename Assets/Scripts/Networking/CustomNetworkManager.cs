@@ -120,8 +120,22 @@ public class CustomNetworkManager : NetworkManager
 
     public void StartGame(string SceneName)
     {
+        if (!NetworkServer.activeHost)
+            return;
+
+        SteamMatchmaking.SetLobbyJoinable((CSteamID)CurrentLobbyID, false);
+
         Debug.Log("Server Changing Scene");
         ServerChangeScene(SceneName);
+    }
+
+    public void ReturnToLobby()
+    {
+        if (!NetworkServer.active)
+            return;
+
+        SteamMatchmaking.SetLobbyJoinable((CSteamID)CurrentLobbyID, true);
+        ServerChangeScene("Lobby"); 
     }
 
     public void LeaveLobby()

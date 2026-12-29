@@ -77,8 +77,11 @@ public class PlayerObjectController : NetworkBehaviour
     }
 
     [Command]
-    public void CmdCanStartGame(string SceneName)
+    public void CmdCanStartGame(string SceneName, NetworkConnectionToClient sender = null)
     {
+        if (sender != NetworkServer.localConnection)
+            return;
+
         Manager.StartGame(SceneName);
     }
 }
