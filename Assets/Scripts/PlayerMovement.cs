@@ -314,6 +314,7 @@ public class PlayerMovement : NetworkBehaviour
         if (Mouse.current != null && lockCursorOnEnable
             && (!networkingEnabled || (isOwned && SceneManager.GetActiveScene().name == gameSceneName))
             && Cursor.lockState != CursorLockMode.Locked
+            && !PauseMenuManager.Instance.pauseMenuOpen
             && Mouse.current.leftButton.wasPressedThisFrame)
         {
             SetCursorLocked(true);

@@ -7,7 +7,7 @@ public class PauseMenuManager : MonoBehaviour
     public static PauseMenuManager Instance;
 
     public string PauseMenuSceneName = "PauseMenu";
-    private bool pauseMenuOpen;
+    public bool pauseMenuOpen;
 
     private CustomNetworkManager manager;
 
@@ -40,7 +40,7 @@ public class PauseMenuManager : MonoBehaviour
         if (pauseMenuOpen)
             return;
 
-        SceneManager.LoadSceneAsync(SceneManager.GetSceneByName(PauseMenuSceneName).buildIndex, LoadSceneMode.Additive);
+        SceneManager.LoadSceneAsync(PauseMenuSceneName, LoadSceneMode.Additive);
         PlayerMovement.LocalInstance.SetCursorLocked(false);
 
         pauseMenuOpen = true;
