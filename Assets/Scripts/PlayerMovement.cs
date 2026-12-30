@@ -58,6 +58,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private bool networkingEnabled = false;
     [SerializeField] private string gameSceneName;
     [SerializeField] private GameObject playerModel;
+    public static PlayerMovement LocalInstance;
 
     private CharacterController controller;
     private Camera viewCamera;
@@ -121,6 +122,11 @@ public class PlayerMovement : NetworkBehaviour
         {
             playerModel.SetActive(false);
             viewCamera.gameObject.SetActive(false);
+
+            if (isOwned)
+            {
+                LocalInstance = this;
+            }
         }
     }
 
@@ -282,7 +288,7 @@ public class PlayerMovement : NetworkBehaviour
 
             if (keyboard.escapeKey.wasPressedThisFrame)
             {
-                SetCursorLocked(false);
+                PauseMenuManager.Instance.OpenPauseMenu();
             }
         }
 
@@ -604,7 +610,7 @@ public class PlayerMovement : NetworkBehaviour
         horizontalVelocity *= Mathf.Max(0, speed - drop) / speed;
     }
 
-    private void SetCursorLocked(bool locked)
+    public void SetCursorLocked(bool locked)
     {
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;

@@ -135,7 +135,7 @@ public class CustomNetworkManager : NetworkManager
             return;
 
         SteamMatchmaking.SetLobbyJoinable((CSteamID)CurrentLobbyID, true);
-        ServerChangeScene("Lobby"); 
+        ServerChangeScene("Lobby");
     }
 
     public void LeaveLobby()
