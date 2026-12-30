@@ -225,7 +225,7 @@ MonoBehaviour:
   landingDipAmount: 0.12
   landingRecoverySpeed: 1.8
   networkingEnabled: 1
-  gameSceneName: TestGameScene
+  gameSceneName: Game
   playerModel: {fileID: 9197501057587699777}
 --- !u!1 &4526662519534389111
 GameObject:

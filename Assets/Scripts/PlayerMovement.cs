@@ -56,7 +56,7 @@ public class PlayerMovement : NetworkBehaviour
 
     [Header("Networking")]
     [SerializeField] private bool networkingEnabled = false;
-    [SerializeField] private string gameSceneName;
+    [SerializeField] private string gameSceneName = "Game";
     [SerializeField] private GameObject playerModel;
     public static PlayerMovement LocalInstance;
 
